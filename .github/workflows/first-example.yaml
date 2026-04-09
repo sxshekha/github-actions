@@ -10,10 +10,13 @@ jobs:
           uses: actions/checkout@v4
 
         - name: Welcome message
-          run: echo "My first Github Actions job"
+          run: |
+            echo "My first Github Actions job"
+            ls -ltra
+            cat README.md
 
-        - name: List files 
-          run: ls 
+        - name: generate ASCII ArtWork
+          run: cowsay -f dragon "Run for cover, I am dragon...RAWR" >> dragon.txt
         
-        - name: Read files
-          run: cat README.md 
+        #- name: Read files
+         # run: cat README.md 
