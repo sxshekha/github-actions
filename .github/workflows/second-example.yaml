@@ -1,0 +1,27 @@
+name: My Second Workflow 
+
+on: push 
+
+jobs: 
+    first_job:
+      runs-on: ubuntu-latest 
+      steps: 
+        - name: Checkout repo 2nd
+          uses: actions/checkout@v4
+
+        - name: Welcome message
+          run: |
+            echo "My first Github Actions job"
+            ls -ltra
+            cat README.md
+        - name: install cowsay
+          run: sudo apt-get install cowsay -y
+
+        - name: generate ASCII ArtWork
+          run: cowsay -f dragon "Run for cover, I am dragon...RAWR" >> dragon.txt
+        
+    second_job:
+        runs-on: ubuntu-latest 
+        steps:
+          - name: test
+            run: echo "testing is done"
