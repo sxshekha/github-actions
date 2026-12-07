@@ -1,48 +1,44 @@
-name: My Second Workflow 
 
-on: push 
+name: Multi-job workflow
 
-jobs: 
-    build_job_1:
-        runs-on: ubuntu-latest 
-        steps: 
-        - name: install cowsay
-          run: sudo apt-get install cowsay -y
+on: workflow_dispatch
 
-        - name: generate ASCII ArtWork
-          run: cowsay -f dragon "Run for cover, I am dragon...RAWR" >> dragon.txt
+jobs:
+  build_job_1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install cowsay
+        run: sudo apt-get install cowsay -y
 
-        - name: upload artifact
-          uses: actions/upload-artifact@v7
-          with:
-            name: my-artifact
-            path: dragon.txt
-        
-    test_job_2:
-        needs: build_job_1
-        runs-on: ubuntu-latest 
-        steps: 
-        - name: download artifact
-          uses:  actions/download-artifact@v8
-          with:
-            name: my-artifact
-            path: dragon.txt
+      - name: Generate ASCII artwork
+        run: cowsay -f dragon "Run for cover, I am dragon...RAWR" >> dragon.txt
 
-        - name: test file exists
-          run: grep -i "dragon" dragon.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-artifact
+          path: dragon.txt
 
-    deploy_job_3:
-        needs: test_job_2
-        runs-on: ubuntu-latest 
-        steps: 
-        - name: download artifact
-          uses:  actions/download-artifact@v8
-          with:
-            name: my-artifact
-            path: dragon.txt
-        steps: 
-        - name: read file
-          run: cat dragon.txt
+  test_job_2:
+    needs: build_job_1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: my-artifact
 
-        
-        
+      - name: Test file contents
+        run: grep -i "dragon" dragon.txt
+
+  deploy_job_3:
+    needs: test_job_2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: my-artifact
+
+      - name: Read file
+        run: cat dragon.txt
