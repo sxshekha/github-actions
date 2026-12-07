@@ -3,6 +3,32 @@ name: ASCII JOB
 on: push 
 
 jobs: 
+    build_job_1:
+      runs-on: ubuntu-latest 
+      steps: 
+        - name: Checkout repo 2nd
+          uses: actions/checkout@v4
+
+        - name: list repo files
+          run: ls -ltra
+
+        - name: Run a script
+          run: |
+            chmod +x ascii-script.sh   
+            ./ascii-script.sh
+    test_job_1:
+      runs-on: ubuntu-latest 
+      steps: 
+        - name: Checkout repo 2nd
+          uses: actions/checkout@v4
+
+        - name: list repo files
+          run: ls -ltra
+
+        - name: Run a script
+          run: |
+            chmod +x ascii-script.sh   
+            ./ascii-script.sh
     first_job:
       runs-on: ubuntu-latest 
       steps: 
